@@ -1,0 +1,1015 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090610">
+
+<title>Our Little Universe ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Hind+Siliguri:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #090610;
+  --purple: #1c1028;
+  --gold: #e8c98c;
+  --gold-light: #fff0c9;
+  --text: #f5e9e9;
+  --muted: #b9aabd;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Montserrat', sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(ellipse at 50% 20%, #281333 0%, transparent 55%),
+    radial-gradient(ellipse at 10% 80%, #160c24 0%, transparent 50%),
+    #090610;
+}
+
+#stars {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.gold {
+  color: var(--gold);
+}
+
+.section {
+  min-height: 90vh;
+  padding: 110px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+
+.heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(42px, 8vw, 68px);
+  font-weight: 500;
+  line-height: 1.05;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+  max-width: 480px;
+  margin: 24px auto 0;
+}
+
+.script {
+  font-family: 'Great Vibes', cursive;
+  color: var(--gold);
+}
+
+/* INTRO */
+
+#intro {
+  min-height: 100svh;
+  padding: 30px;
+}
+
+.intro-small {
+  color: var(--gold);
+  letter-spacing: 5px;
+  font-size: 10px;
+  margin-bottom: 35px;
+  animation: fadeUp 1.5s ease both;
+}
+
+.intro-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(55px, 12vw, 105px);
+  line-height: .95;
+  font-weight: 400;
+  animation: fadeUp 1.8s ease both;
+}
+
+.intro-title span {
+  display: block;
+  font-family: 'Great Vibes', cursive;
+  color: var(--gold);
+  font-size: .75em;
+  margin-top: 15px;
+}
+
+.intro-desc {
+  margin-top: 35px;
+  font-family: 'Hind Siliguri', sans-serif;
+  color: #c5b5cb;
+  font-size: 16px;
+  line-height: 2;
+  animation: fadeUp 2s ease both;
+}
+
+.enter-btn {
+  margin-top: 48px;
+  padding: 15px 35px;
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+  background: transparent;
+  border-radius: 50px;
+  letter-spacing: 2px;
+  font-size: 10px;
+  transition: .4s;
+  animation: fadeUp 2.3s ease both;
+}
+
+.enter-btn:hover {
+  background: var(--gold);
+  color: #120b18;
+  box-shadow: 0 0 30px #e8c98c55;
+}
+
+/* COMMON DECORATION */
+
+.line {
+  height: 1px;
+  width: 75px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 30px auto;
+}
+
+/* STORY */
+
+.story-card {
+  max-width: 650px;
+  padding: 35px 28px;
+  margin-top: 40px;
+  border: 1px solid #c9a66d40;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #21142b99, #100a19bb);
+  box-shadow: 0 20px 70px #0005;
+}
+
+.story-card p {
+  font-family: 'Hind Siliguri', sans-serif;
+  color: #d2c3d7;
+  font-size: 16px;
+  line-height: 2.1;
+}
+
+/* ONE PHOTO */
+
+.photo-section {
+  padding-top: 100px;
+}
+
+.photo-frame {
+  position: relative;
+  width: min(82vw, 390px);
+  padding: 10px;
+  margin-top: 50px;
+  border: 1px solid #e8c98c99;
+  border-radius: 190px 190px 24px 24px;
+  background: linear-gradient(145deg, #4a304e, #120b1b 65%);
+  box-shadow:
+    0 0 25px #e8c98c22,
+    0 0 80px #9b5c9b22,
+    inset 0 0 20px #e8c98c12;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(50px) scale(.94);
+  transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.photo-frame.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.photo-frame::before {
+  content: "";
+  position: absolute;
+  top: -30%;
+  left: -80%;
+  width: 55%;
+  height: 170%;
+  transform: rotate(25deg);
+  background: linear-gradient(90deg, transparent, #fff5d355, transparent);
+  z-index: 2;
+  animation: lightSweep 5s ease-in-out infinite;
+}
+
+.photo-inner {
+  height: 500px;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 180px 180px 16px 16px;
+  background: #21152c;
+}
+
+.photo-inner img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  animation: photoZoom 18s ease-in-out infinite alternate;
+}
+
+.photo-caption {
+  margin-top: 30px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  color: var(--gold-light);
+}
+
+.photo-note {
+  font-family: 'Hind Siliguri', sans-serif;
+  color: var(--muted);
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+/* LETTER */
+
+.letter-section {
+  min-height: 100vh;
+}
+
+.envelope-wrap {
+  width: min(88vw, 440px);
+  margin-top: 65px;
+  perspective: 1000px;
+}
+
+.envelope {
+  height: 260px;
+  position: relative;
+  background: linear-gradient(145deg, #55365c, #24132e);
+  border: 1px solid #d8b77a88;
+  border-radius: 8px;
+  box-shadow: 0 25px 80px #0008;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.envelope::before,
+.envelope::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 50% solid transparent;
+  border-right: 50% solid transparent;
+}
+
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #392141, #1c1028);
+  clip-path: polygon(0 0, 100% 0, 50% 70%);
+  z-index: 3;
+  transform-origin: top;
+  transition: transform 1s ease;
+}
+
+.envelope-bottom {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #2d1938, #120b1b);
+  clip-path: polygon(0 100%, 0 0, 50% 65%, 100% 0, 100% 100%);
+  z-index: 2;
+}
+
+.seal {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  width: 53px;
+  height: 53px;
+  display: grid;
+  place-items: center;
+  background: var(--gold);
+  color: #24132e;
+  border-radius: 50%;
+  font-size: 23px;
+  box-shadow: 0 0 25px #e8c98c77;
+  transition: opacity .5s;
+}
+
+.envelope.open .envelope-front {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope.open .seal {
+  opacity: 0;
+}
+
+.envelope-hint {
+  color: var(--gold);
+  margin-top: 25px;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.letter {
+  display: none;
+  max-width: 540px;
+  margin: 35px auto 0;
+  padding: 35px 27px;
+  background: linear-gradient(145deg, #fff7e8, #e9d7bb);
+  color: #3b273a;
+  border-radius: 5px;
+  text-align: left;
+  box-shadow: 0 20px 70px #0008;
+  animation: letterReveal 1s ease both;
+}
+
+.letter.show {
+  display: block;
+}
+
+.letter h3 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 38px;
+  color: #744a69;
+  margin-bottom: 20px;
+}
+
+.letter p {
+  font-family: 'Hind Siliguri', sans-serif;
+  font-size: 15px;
+  line-height: 2;
+  margin-bottom: 15px;
+}
+
+.signature {
+  text-align: right;
+  font-family: 'Great Vibes', cursive;
+  font-size: 32px;
+  color: #81536d;
+  margin-top: 25px;
+}
+
+/* PROPOSAL */
+
+.proposal-section {
+  min-height: 100svh;
+}
+
+.heart {
+  font-size: 45px;
+  color: var(--gold);
+  margin-bottom: 30px;
+  animation: heartbeat 2s infinite;
+}
+
+.proposal-text {
+  max-width: 570px;
+  font-family: 'Hind Siliguri', sans-serif;
+  color: #cdbdd2;
+  line-height: 2.1;
+  font-size: 16px;
+  margin-top: 30px;
+}
+
+.proposal-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 40px;
+}
+
+.yes-btn, .time-btn {
+  padding: 15px 30px;
+  border-radius: 50px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  transition: .3s;
+}
+
+.yes-btn {
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  color: #1b1020;
+}
+
+.yes-btn:hover {
+  box-shadow: 0 0 35px #e8c98c88;
+  transform: translateY(-4px);
+}
+
+.time-btn {
+  background: transparent;
+  color: var(--gold-light);
+  border: 1px solid #c7a77c88;
+}
+
+.time-btn:hover {
+  background: #ffffff12;
+}
+
+.result {
+  display: none;
+  max-width: 500px;
+  margin: 35px auto 0;
+  padding: 25px;
+  border: 1px solid #e8c98c66;
+  border-radius: 15px;
+  background: #25152d99;
+  font-family: 'Hind Siliguri', sans-serif;
+  line-height: 2;
+  color: var(--gold-light);
+}
+
+.result.show {
+  display: block;
+  animation: fadeUp .8s ease both;
+}
+
+/* MUSIC */
+
+.music-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 22px;
+  z-index: 20;
+  height: 55px;
+  width: 55px;
+  border: 1px solid #fff0c9;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #1b1020;
+  font-size: 21px;
+  box-shadow: 0 0 30px #e8c98c44;
+}
+
+.music-btn.playing {
+  animation: musicPulse 2s infinite;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 50px 20px 110px;
+  text-align: center;
+  color: #9d8ca5;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+footer .script {
+  font-size: 35px;
+  margin-top: 18px;
+}
+
+/* REVEAL */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes photoZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.12); }
+}
+
+@keyframes lightSweep {
+  0%, 25% { left: -80%; }
+  65%, 100% { left: 140%; }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.13); }
+}
+
+@keyframes musicPulse {
+  0%, 100% { box-shadow: 0 0 20px #e8c98c44; }
+  50% { box-shadow: 0 0 35px #e8c98caa; }
+}
+
+@keyframes letterReveal {
+  from { opacity: 0; transform: translateY(30px) scale(.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .section {
+    padding: 90px 20px;
+  }
+
+  .photo-inner {
+    height: 430px;
+  }
+
+  .photo-frame {
+    width: min(84vw, 350px);
+  }
+
+  .story-card {
+    padding: 28px 20px;
+  }
+
+  .story-card p,
+  .proposal-text {
+    font-size: 14px;
+  }
+
+  .envelope {
+    height: 220px;
+  }
+
+  .heading {
+    font-size: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" id="musicBtn" aria-label="Toggle music">♫</button>
+
+<!-- INTRO -->
+
+<section class="section" id="intro">
+
+  <div class="intro-small">A LITTLE STORY ABOUT US</div>
+
+  <h1 class="intro-title">
+    Our Little
+    <span>Universe</span>
+  </h1>
+
+  <div class="line"></div>
+
+  <p class="intro-desc">
+    কিছু গল্প শব্দ দিয়ে লেখা যায় না...<br>
+    কিছু অনুভূতি শুধু হৃদয় দিয়ে বোঝা যায়।
+  </p>
+
+  <button class="enter-btn" onclick="goTo('story')">
+    ENTER OUR WORLD &nbsp; ✦
+  </button>
+
+</section>
+
+<!-- STORY -->
+
+<section class="section" id="story">
+
+  <div class="eyebrow reveal">CHAPTER I · THE BEGINNING</div>
+
+  <h2 class="heading reveal">
+    A Beautiful <span class="gold">Story</span>
+  </h2>
+
+  <div class="line reveal"></div>
+
+  <div class="story-card reveal">
+
+    <p>
+      জানো সুপর্ণা,<br><br>
+
+      পৃথিবীতে কত মানুষ আসে, কত মানুষের সঙ্গে পরিচয় হয়।
+      কিন্তু কিছু মানুষ অজান্তেই আমাদের সাধারণ দিনগুলোকে
+      একটু অন্যরকম করে তোলে।<br><br>
+
+      তোমার সঙ্গে কাটানো ছোট ছোট মুহূর্তগুলো,
+      কিছু কথা আর কিছু স্মৃতি আমার কাছে সত্যিই বিশেষ।<br><br>
+
+      তাই এই ছোট্ট ওয়েবসাইটটা...
+      তোমার জন্য, আমাদের কিছু সুন্দর অনুভূতির জন্য।
+    </p>
+
+  </div>
+
+</section>
+
+<!-- ONLY ONE PHOTO -->
+
+<section class="section photo-section" id="memories">
+
+  <div class="eyebrow reveal">CHAPTER II · OUR MEMORIES</div>
+
+  <h2 class="heading reveal">
+    Little <span class="gold">Moments</span>
+  </h2>
+
+  <p class="subtitle reveal">
+    Some moments deserve to stay forever.
+  </p>
+
+  <div class="photo-frame" id="photoFrame">
+
+    <div class="photo-inner">
+      <img src="suparna.jpg" alt="A special memory">
+    </div>
+
+  </div>
+
+  <h3 class="photo-caption reveal">A Beautiful Moment</h3>
+
+  <p class="photo-note reveal">
+    Every picture holds a little piece of happiness.
+  </p>
+
+</section>
+
+<!-- LETTER -->
+
+<section class="section letter-section" id="letter">
+
+  <div class="eyebrow reveal">CHAPTER III · A LITTLE LETTER</div>
+
+  <h2 class="heading reveal">
+    Words From <span class="gold">My Heart</span>
+  </h2>
+
+  <p class="subtitle reveal">
+    There is something I wanted to tell you...
+  </p>
+
+  <div class="envelope-wrap reveal">
+
+    <div class="envelope" id="envelope" onclick="openLetter()">
+
+      <div class="envelope-bottom"></div>
+      <div class="envelope-front"></div>
+
+      <div class="seal">♥</div>
+
+    </div>
+
+    <p class="envelope-hint" id="envelopeHint">
+      ✦ TAP TO OPEN YOUR LETTER ✦
+    </p>
+
+  </div>
+
+  <div class="letter" id="letterContent">
+
+    <h3>Dear Suparna,</h3>
+
+    <p>
+      হয়তো সবসময় মনের কথা ঠিকভাবে বলা হয়ে ওঠে না।
+      কিন্তু আজ কিছু কথা বলতে চাই।
+    </p>
+
+    <p>
+      তোমাকে আমার ভালো লাগে।
+      তোমার সঙ্গে কথা বলতে, তোমার হাসি দেখতে
+      আর তোমার সঙ্গে ছোট ছোট মুহূর্ত ভাগ করে নিতে
+      আমার ভালো লাগে।
+    </p>
+
+    <p>
+      আমি জানি না ভবিষ্যৎ আমাদের জন্য কী লিখে রেখেছে।
+      তবে আমি চাই, আমাদের মধ্যে সবসময়
+      সম্মান, বিশ্বাস আর সুন্দর বন্ধুত্ব থাকুক।
+    </p>
+
+    <p>
+      এই ছোট্ট চিঠিটা শুধু আমার মনের কিছু কথা।
+      তোমার অনুভূতি যাই হোক, সেটাকে আমি সম্মান করব।
+    </p>
+
+    <div class="signature">
+      তোমার অয়ন ❤️
+    </div>
+
+  </div>
+
+</section>
+
+<!-- PROPOSAL -->
+
+<section class="section proposal-section" id="proposal">
+
+  <div class="eyebrow reveal">THE FINAL CHAPTER</div>
+
+  <div class="heart reveal">♡</div>
+
+  <h2 class="heading reveal">
+    One Little <span class="gold">Question</span>
+  </h2>
+
+  <p class="proposal-text reveal">
+    সুপর্ণা, তোমাকে একটা কথা জিজ্ঞাসা করতে চাই...<br><br>
+
+    তুমি কি আমার জীবনের এই ছোট্ট গল্পে
+    আমার পাশে থাকতে চাইবে?<br><br>
+
+    No pressure. তোমার নিজের অনুভূতি
+    আর সিদ্ধান্তটাই আমার কাছে সবচেয়ে গুরুত্বপূর্ণ।
+  </p>
+
+  <div class="proposal-buttons reveal">
+
+    <button class="yes-btn" onclick="showAnswer('yes')">
+      YES, I WOULD ❤️
+    </button>
+
+    <button class="time-btn" onclick="showAnswer('time')">
+      I NEED SOME TIME
+    </button>
+
+  </div>
+
+  <div class="result" id="result"></div>
+
+</section>
+
+<footer>
+
+  <div>MADE WITH CARE · JUST FOR YOU</div>
+
+  <div class="script">তোমার অয়ন ❤️</div>
+
+  <div style="margin-top:15px; letter-spacing:3px;">
+    OUR LITTLE UNIVERSE
+  </div>
+
+</footer>
+
+<script>
+
+/* NAVIGATION */
+
+function goTo(id) {
+  document.getElementById(id).scrollIntoView({
+    behavior: 'smooth'
+  });
+}
+
+/* STARS BACKGROUND */
+
+const canvas = document.getElementById('stars');
+const ctx = canvas.getContext('2d');
+
+let stars = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  stars = [];
+
+  for (let i = 0; i < 100; i++) {
+    stars.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 1.5 + .3,
+      alpha: Math.random(),
+      speed: Math.random() * .008 + .002
+    });
+  }
+}
+
+function drawStars() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  stars.forEach(star => {
+    star.alpha += star.speed;
+
+    if (star.alpha > 1 || star.alpha < .15) {
+      star.speed *= -1;
+    }
+
+    ctx.beginPath();
+    ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
+
+    ctx.fillStyle = `rgba(255, 224, 176, ${star.alpha})`;
+    ctx.fill();
+  });
+
+  requestAnimationFrame(drawStars);
+}
+
+resizeCanvas();
+drawStars();
+
+window.addEventListener('resize', resizeCanvas);
+
+/* SCROLL REVEAL */
+
+const observer = new IntersectionObserver(entries => {
+
+  entries.forEach(entry => {
+
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+
+  });
+
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal, .photo-frame').forEach(el => {
+  observer.observe(el);
+});
+
+/* LETTER */
+
+function openLetter() {
+
+  const envelope = document.getElementById('envelope');
+  const letter = document.getElementById('letterContent');
+  const hint = document.getElementById('envelopeHint');
+
+  envelope.classList.add('open');
+
+  hint.textContent = '✦ A LITTLE MESSAGE FOR YOU ✦';
+
+  setTimeout(() => {
+    letter.classList.add('show');
+  }, 700);
+
+}
+
+/* MUSIC */
+
+const music = document.getElementById('bgMusic');
+const musicBtn = document.getElementById('musicBtn');
+
+let isPlaying = false;
+
+musicBtn.addEventListener('click', async () => {
+
+  if (!isPlaying) {
+
+    try {
+      await music.play();
+      isPlaying = true;
+      musicBtn.classList.add('playing');
+      musicBtn.textContent = '♫';
+    } catch (error) {
+      musicBtn.textContent = '×';
+    }
+
+  } else {
+
+    music.pause();
+    isPlaying = false;
+    musicBtn.classList.remove('playing');
+    musicBtn.textContent = '♫';
+
+  }
+
+});
+
+/* PROPOSAL RESPONSE */
+
+function showAnswer(type) {
+
+  const result = document.getElementById('result');
+
+  result.classList.add('show');
+
+  if (type === 'yes') {
+
+    result.innerHTML =
+      'তোমার উত্তরটা আমার কাছে অনেক বিশেষ। ❤️<br>' +
+      'Thank you for making this moment beautiful.';
+
+    celebrate();
+
+  } else {
+
+    result.innerHTML =
+      'একদম সময় নাও। ❤️<br>' +
+      'তোমার সিদ্ধান্তকে আমি সম্মান করি। ' +
+      'কোনো তাড়া নেই।';
+
+  }
+
+  result.scrollIntoView({
+    behavior: 'smooth',
+    block: 'center'
+  });
+
+}
+
+/* GOLDEN CELEBRATION */
+
+function celebrate() {
+
+  const colors = ['#e8c98c', '#fff0c9', '#d9a7c7'];
+
+  for (let i = 0; i < 100; i++) {
+
+    const particle = document.createElement('div');
+
+    particle.style.position = 'fixed';
+    particle.style.left = '50%';
+    particle.style.top = '50%';
+    particle.style.width = '5px';
+    particle.style.height = '5px';
+    particle.style.borderRadius = '50%';
+    particle.style.background =
+      colors[Math.floor(Math.random() * colors.length)];
+
+    particle.style.pointerEvents = 'none';
+    particle.style.zIndex = '100';
+
+    document.body.appendChild(particle);
+
+    const angle = Math.random() * Math.PI * 2;
+    const distance = Math.random() * 300 + 50;
+
+    const x = Math.cos(angle) * distance;
+    const y = Math.sin(angle) * distance;
+
+    particle.animate([
+      {
+        transform: 'translate(-50%, -50%) scale(1)',
+        opacity: 1
+      },
+      {
+        transform: `translate(${x}px, ${y}px) scale(0)`,
+        opacity: 0
+      }
+    ], {
+      duration: 1600 + Math.random() * 1000,
+      easing: 'ease-out'
+    });
+
+    setTimeout(() => particle.remove(), 2800);
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
